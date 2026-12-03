@@ -17,4 +17,7 @@ app.use(express.static(__dirname));
 app.use('/api/auth', authRoutes);
 app.use('/api', schoolRoutes);
 
+app.get('/admin', (req, res) => {
+    res.redirect('/pages/admin-login.html');
+});
 module.exports = app;
