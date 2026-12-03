@@ -20,6 +20,10 @@ app.use(express.static(path.join(__dirname, '..')));
 app.use('/api/auth', authRoutes);
 app.use('/api', schoolRoutes);
 
-app.listen(PORT, () => {
-  console.log(`Nextlevel Teaching Server running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Nextlevel Teaching Server running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
