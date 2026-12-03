@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+  <title>Admin Login — Nextlevel Education Complex</title>
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body>
+  <div class="auth">
+    <div class="auth-left">
+      <div class="auth-bg"></div>
+      <div class="auth-info">
+        <img src="../images/school-logo.png" alt="Logo" class="auth-logo" />
+        <h1>NEXTLEVEL EDUCATION COMPLEX</h1>
+        <p>Secure access portal for school administrators and management staff.</p>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div class="auth-box">
+        <h2>Welcome Back</h2>
+        <p class="auth-sub">Sign in to the administrative dashboard</p>
+
+        <div class="err" id="errBox"></div>
+
+        <form id="loginForm" data-role="admin">
+          <div class="grp">
+            <label for="email">Email Address</label>
+            <div class="inp-wrap">
+              <span class="inp-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <input type="email" id="email" class="inp" placeholder="admin@nextlevel.edu.gh" required />
+            </div>
+          </div>
+
+          <div class="grp">
+            <label for="pass">Password</label>
+            <div class="inp-wrap">
+              <span class="inp-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input type="password" id="pass" class="inp" placeholder="••••••••" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-login">
+            <span>Sign In</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <a href="../index.html" class="back-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          Back to School Website
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

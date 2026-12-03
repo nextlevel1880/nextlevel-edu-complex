@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+  <title>Teacher Dashboard — Nextlevel Education Complex</title>
+  <link rel="stylesheet" href="../css/dash.css" />
+</head>
+<body>
+  <div class="dash">
+    <div class="side-drop" id="sideDrop"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="side" id="sidebar">
+      <div class="side-head">
+        <img src="../images/school-logo.png" alt="Logo" class="side-logo" />
+        <div>
+          <div class="brand">NEXTLEVEL EDU<br />COMPLEX</div>
+          <div class="role role-t">TEACHER</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <div class="nav-grp">
+          <div class="nav-grp-t">DASHBOARD</div>
+          <button type="button" class="side-btn active" data-tab="overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            <span>Overview</span>
+          </button>
+        </div>
+
+        <div class="nav-grp">
+          <div class="nav-grp-t">PEOPLE DIRECTORY</div>
+          <button type="button" class="side-btn" data-tab="students">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>My Students</span>
+          </button>
+        </div>
+
+        <div class="nav-grp">
+          <div class="nav-grp-t">ACADEMICS &amp; REPORTS</div>
+          <button type="button" class="side-btn" data-tab="timetable">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>My Timetable</span>
+          </button>
+          <button type="button" class="side-btn" data-tab="results">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Enter Results</span>
+          </button>
+          <button type="button" class="side-btn" data-tab="attendance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Attendance Logs</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="side-foot">
+        <button type="button" class="out-btn" id="logoutBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+      <header class="top-bar">
+        <div class="head-ctx">
+          <button type="button" class="mob-btn" id="mobBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+          </button>
+          <div class="head-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          </div>
+          <div>
+            <h2 class="head-t" id="pageTitle">Overview</h2>
+            <p class="head-sub">Your classroom at a glance</p>
+          </div>
+        </div>
+
+        <div class="top-meta">
+          <span class="pill" id="modePill">Loading...</span>
+          <div class="profile">
+            <div class="av">EO</div>
+            <div class="u-info">
+              <span class="u-name" id="userName">Mr. Emmanuel Osei</span>
+              <span class="u-role">TEACHER</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="banner">
+          <h2>GOOD MORNING, TEACHER</h2>
+          <a href="../index.html">View Public Website</a>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <section class="panel active" id="tab-overview">
+          <div class="stats">
+            <div class="stat" data-go="students">
+              <div class="stat-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+              <div><div class="stat-lbl">STUDENTS</div><div class="stat-val" id="tStudents">0</div><div class="stat-sub">Active in class</div></div>
+              <span class="arrow">→</span>
+            </div>
+            <div class="stat" data-go="attendance">
+              <div class="stat-ico bg-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><div class="stat-lbl">PRESENT TODAY</div><div class="stat-val" id="tPresent">0</div><div class="stat-sub">Marked present</div></div>
+              <span class="arrow">→</span>
+            </div>
+            <div class="stat" data-go="timetable">
+              <div class="stat-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+              <div><div class="stat-lbl">CLASSES</div><div class="stat-val">3</div><div class="stat-sub">Assigned classes</div></div>
+              <span class="arrow">→</span>
+            </div>
+            <div class="stat" data-go="results">
+              <div class="stat-ico bg-red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+              <div><div class="stat-lbl">TERM REPORTS</div><div class="stat-val" id="tReports">0</div><div class="stat-sub">Ready to enter</div></div>
+              <span class="arrow">→</span>
+            </div>
+          </div>
+
+          <div class="charts">
+            <div class="card">
+              <div class="card-head"><h3>Classroom mix</h3></div>
+              <div class="pie-wrap" id="tPieBox"></div>
+              <div class="legend">
+                <span><i class="leg-dot" style="background:#f59e0b;"></i>Students</span>
+                <span><i class="leg-dot" style="background:#1a56db;"></i>Guardians</span>
+                <span><i class="leg-dot" style="background:#60a5fa;"></i>Colleagues</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Attendance trend (%)</h3></div>
+              <div id="tLineBox" style="height: 190px;"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>This week</h3></div>
+              <div class="tasks">
+                <div class="task"><div class="task-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/></svg></div><div class="task-info"><h4>Lessons scheduled</h4><span>Upcoming week</span></div><div class="task-val">12</div></div>
+                <div class="task"><div class="task-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/></svg></div><div class="task-info"><h4>Scripts to grade</h4><span>Mathematics</span></div><div class="task-val" id="tScripts">3</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: MY STUDENTS -->
+        <section class="panel" id="tab-students">
+          <div class="stu-head">
+            <div><h2>My Students</h2><p>Students enrolled in your assigned classes</p></div>
+          </div>
+          <div class="stu-grid" id="tStuGrid"></div>
+        </section>
+
+        <!-- TAB 3: MY TIMETABLE -->
+        <section class="panel" id="tab-timetable">
+          <div class="card">
+            <div class="card-head"><h3>My Teaching Schedule</h3></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Day</th><th>08:00 – 09:00</th><th>09:00 – 10:00</th><th>10:30 – 11:30</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Monday</strong></td><td>Primary 5 — Mathematics</td><td>Free Period</td><td>JHS 1 — ICT</td></tr>
+                  <tr><td><strong>Tuesday</strong></td><td>Primary 4 — Mathematics</td><td>Primary 5 — Mathematics</td><td>Free Period</td></tr>
+                  <tr><td><strong>Wednesday</strong></td><td>Primary 5 — Mathematics</td><td>JHS 1 — Mathematics</td><td>Primary 5 — ICT</td></tr>
+                  <tr><td><strong>Thursday</strong></td><td>Free Period</td><td>Primary 5 — Mathematics</td><td>Primary 4 — Mathematics</td></tr>
+                  <tr><td><strong>Friday</strong></td><td>Primary 5 — ICT</td><td>Primary 5 — Mathematics</td><td>Staff Briefing</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: ENTER RESULTS -->
+        <section class="panel" id="tab-results">
+          <div class="card">
+            <div class="card-head"><h3>Enter Student Results (Mathematics)</h3></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Student</th><th>Class Score (30)</th><th>Exam Score (70)</th><th>Total</th><th>Grade</th><th>Save</th></tr></thead>
+                <tbody id="resTbl"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: ATTENDANCE LOGS -->
+        <section class="panel" id="tab-attendance">
+          <div class="card">
+            <div class="card-head"><h3>Mark Daily Attendance</h3></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Student Name</th><th>Class</th><th>Status</th><th>Mark</th></tr></thead>
+                <tbody id="attTbl"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip" id="tip"></div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/teacher-dash.js"></script>
+</body>
+</html>
