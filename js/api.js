@@ -1,6 +1,12 @@
 // API.JS — Fast fetch() helper with 600ms timeout + complete Demo fallback
 
-const API_URL = window.location.port === '5000' ? '/api' : 'http://127.0.0.1:5000/api';
+const isLocalLiveServer =
+  (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') &&
+  window.location.port !== '5000';
+const API_URL =
+  window.location.protocol === 'file:' || isLocalLiveServer
+    ? 'http://127.0.0.1:5000/api'
+    : '/api';
 
 const DEMO_DB = {
   students: [
