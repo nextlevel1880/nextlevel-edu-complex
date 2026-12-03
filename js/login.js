@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('teach_token', res.token);
       localStorage.setItem('teach_user', JSON.stringify(res.user));
       localStorage.setItem('teach_mode', 'backend');
-      window.location.href = role === 'admin' ? 'admin-dashboard.html' : 'teacher-dashboard.html';
+      window.location.href = role === 'admin' ? '/pages/admin-dashboard.html' : '/pages/teacher-dashboard.html';
     } catch (err) {
       // Fallback to Demo Mode if backend server is not running
       const isNetworkErr = err.name === 'AbortError' || err.message === 'Failed to fetch';
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('teach_token', `teaching-token:${role}:${demoUser.id}`);
         localStorage.setItem('teach_user', JSON.stringify(demoUser));
         localStorage.setItem('teach_mode', 'demo');
-        window.location.href = role === 'admin' ? 'admin-dashboard.html' : 'teacher-dashboard.html';
+        window.location.href = role === 'admin' ? '/pages/admin-dashboard.html' : '/pages/teacher-dashboard.html';
       } else {
         errBox.textContent = isNetworkErr
           ? 'Cannot reach backend server (port 5000). Check your email/password or start TEACHING/backend.'

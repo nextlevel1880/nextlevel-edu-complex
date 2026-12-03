@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 
 const authRoutes = require('./backend/routes/auth.routes');
 const schoolRoutes = require('./backend/routes/school.routes');
@@ -18,6 +19,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api', schoolRoutes);
 
 app.get('/admin', (req, res) => {
-    res.redirect('/pages/admin-login.html');
+  res.sendFile(path.join(__dirname, 'pages', 'admin-login.html'));
 });
+
+
 module.exports = app;
